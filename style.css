@@ -1,0 +1,112 @@
+/* Stilen til nettsidene i web/ (kopieres dit av tools/make_legal_pages.py). */
+@font-face {
+  font-family: "Lilita One";
+  src: url("fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #f4ecdc;
+  --paper: #fffaf0;
+  --text: #2b2118;
+  --muted: #6b5a48;
+  --accent: #9c3d12;
+  --header: #3a2417;
+  --header-text: #f8e7c4;
+  --rule: #e2d3b6;
+  --mark: #ffe58a;
+  --mark-text: #3a2a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17110c;
+    --paper: #221912;
+    --text: #eee3d0;
+    --muted: #b6a48c;
+    --accent: #f0955a;
+    --header: #0f0a06;
+    --header-text: #f8e7c4;
+    --rule: #3b2d21;
+    --mark: #6b5310;
+    --mark-text: #fff3c4;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  background: var(--header);
+  padding: 12px 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--header-text);
+  text-decoration: none;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.brand img { border-radius: 10px; }
+
+main {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 24px 20px 32px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+h1, h2 {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+h1 { font-size: 34px; margin: 0 0 8px; color: var(--accent); }
+h2 { font-size: 24px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+a { color: var(--accent); }
+
+mark {
+  background: var(--mark);
+  color: var(--mark-text);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.links { list-style: none; padding: 0; }
+.links a { font-size: 20px; }
+
+footer {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  padding: 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+footer a { color: var(--muted); }
+
+@media (max-width: 600px) {
+  main { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 20px 16px 28px; }
+  h1 { font-size: 28px; }
+  footer { padding: 16px; }
+}
